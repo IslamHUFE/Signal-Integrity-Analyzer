@@ -93,7 +93,7 @@ jobs:
 
               python -m PyInstaller \
                   "${COMMON_ARGS[@]}" \
-                  --onefile \
+                  --onedir \
                   --noconsole \
                   --icon images/logo.ico \
                   si_analyzer.py
@@ -113,7 +113,7 @@ jobs:
 
               python -m PyInstaller \
                   "${COMMON_ARGS[@]}" \
-                  --onefile \
+                  --onedir \
                   si_analyzer.py
 
           fi
@@ -124,14 +124,14 @@ jobs:
         shell: pwsh
         run: |
           Compress-Archive `
-            -Path "dist/Moon SI Analyzer.exe" `
+            -Path "dist/Moon SI Analyzer" `
             -DestinationPath "Moon-SI-Analyzer-Windows.zip"
 
       # Package Linux executable
       - name: Package Linux
         if: runner.os == 'Linux'
         run: |
-          chmod +x "dist/Moon SI Analyzer"
+          chmod +x "dist/Moon SI Analyzer/Moon SI Analyzer"
 
           tar -czf Moon-SI-Analyzer-Linux.tar.gz \
             -C dist "Moon SI Analyzer"
